@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import LiquidGlass from 'liquid-glass-react';
 import { useSiteContent } from '../lib/hooks';
-import { HomeBackground } from './HomeBackground';
 
 const THEME_KEY = 'nd-theme';
 type ThemeMode = 'light' | 'dark';
@@ -60,7 +59,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const content = useSiteContent();
   const [theme, setTheme] = useState<ThemeMode>(initialTheme);
-  const isHomeRoute = location.pathname === '/';
   const presets = GLASS_PRESETS[theme];
 
   const rootName = useMemo(() => {
@@ -99,8 +97,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className={`site-shell ${isHomeRoute ? 'with-home-bg' : ''}`.trim()}>
-      {isHomeRoute ? <HomeBackground /> : null}
+    <div className="site-shell">
       {topbar}
       <LiquidGlass
         {...presets.container}
