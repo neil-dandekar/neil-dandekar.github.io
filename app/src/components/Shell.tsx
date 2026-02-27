@@ -11,7 +11,7 @@ type GlassPreset = Omit<
   'children' | 'className' | 'style' | 'padding' | 'cornerRadius'
 >;
 
-const GLASS_PRESETS: Record<ThemeMode, { container: GlassPreset; social: GlassPreset }> = {
+const GLASS_PRESETS: Record<ThemeMode, { container: GlassPreset }> = {
   light: {
     container: {
       displacementScale: 42,
@@ -21,15 +21,6 @@ const GLASS_PRESETS: Record<ThemeMode, { container: GlassPreset; social: GlassPr
       elasticity: 0.24,
       overLight: true,
       mode: 'standard'
-    },
-    social: {
-      displacementScale: 56,
-      blurAmount: 14,
-      saturation: 130,
-      aberrationIntensity: 1.8,
-      elasticity: 0.32,
-      overLight: true,
-      mode: 'prominent'
     }
   },
   dark: {
@@ -41,15 +32,6 @@ const GLASS_PRESETS: Record<ThemeMode, { container: GlassPreset; social: GlassPr
       elasticity: 0.24,
       overLight: false,
       mode: 'standard'
-    },
-    social: {
-      displacementScale: 52,
-      blurAmount: 16,
-      saturation: 112,
-      aberrationIntensity: 2,
-      elasticity: 0.32,
-      overLight: false,
-      mode: 'prominent'
     }
   }
 };
@@ -72,32 +54,6 @@ function InstagramIcon() {
 
 function XIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.3 4h4.3l3.07 4.34L16.58 4h2.1l-5.08 5.78L19.3 20H15l-3.3-4.67L7.62 20h-2.1l5.15-5.87L5.3 4Z" /></svg>;
-}
-
-function SocialLink({
-  href,
-  label,
-  preset,
-  children
-}: {
-  href: string;
-  label: string;
-  preset: GlassPreset;
-  children: React.ReactNode;
-}) {
-  return (
-    <a className="topbar-icon-link" href={href} target="_blank" rel="noreferrer noopener" aria-label={label}>
-      <LiquidGlass
-        {...preset}
-        className="topbar-icon-glass glass-fallback glass-social"
-        style={{ width: '2.9rem', height: '2.9rem' }}
-        cornerRadius={999}
-        padding="0"
-      >
-        <span className="social-icon-inner">{children}</span>
-      </LiquidGlass>
-    </a>
-  );
 }
 
 export function Shell({ children }: { children: React.ReactNode }) {
@@ -127,18 +83,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <p className="fs-path topbar-path">{`${rootName}${currentPath || '/'}`}</p>
       <div className="topbar-actions">
         <div className="topbar-socials">
-          <SocialLink href={content.site.socials.github} label="GitHub" preset={presets.social}>
-            <GithubIcon />
-          </SocialLink>
-          <SocialLink href={content.site.socials.linkedin} label="LinkedIn" preset={presets.social}>
-            <LinkedinIcon />
-          </SocialLink>
-          <SocialLink href={content.site.socials.instagram} label="Instagram" preset={presets.social}>
-            <InstagramIcon />
-          </SocialLink>
-          <SocialLink href={content.site.socials.x} label="X" preset={presets.social}>
-            <XIcon />
-          </SocialLink>
+          <a className="topbar-icon-btn" href={content.site.socials.github} target="_blank" rel="noreferrer noopener" aria-label="GitHub"><GithubIcon /></a>
+          <a className="topbar-icon-btn" href={content.site.socials.linkedin} target="_blank" rel="noreferrer noopener" aria-label="LinkedIn"><LinkedinIcon /></a>
+          <a className="topbar-icon-btn" href={content.site.socials.instagram} target="_blank" rel="noreferrer noopener" aria-label="Instagram"><InstagramIcon /></a>
+          <a className="topbar-icon-btn" href={content.site.socials.x} target="_blank" rel="noreferrer noopener" aria-label="X"><XIcon /></a>
         </div>
         <div className="topbar-utility">
           <button className="theme-toggle topbar-icon-btn" type="button" onClick={toggleTheme} aria-label="Toggle theme" aria-pressed={theme === 'dark'}>
@@ -153,15 +101,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className={`site-shell ${isHomeRoute ? 'with-home-bg' : ''}`.trim()}>
       {isHomeRoute ? <HomeBackground /> : null}
-      <LiquidGlass
-        {...presets.container}
-        className="topbar-glass glass-fallback glass-container"
-        style={{ width: '100%' }}
-        cornerRadius={12}
-        padding="0"
-      >
-        {topbar}
-      </LiquidGlass>
+      {topbar}
       <LiquidGlass
         {...presets.container}
         className="site-sidebar-glass glass-fallback glass-container"
@@ -178,17 +118,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </LiquidGlass>
       <main className="page">
         {children}
-        <LiquidGlass
-          {...presets.container}
-          className="site-footer-glass glass-fallback glass-container"
-          cornerRadius={12}
-          padding="0"
-        >
-          <footer className="site-footer" aria-label="Footer">
-            <p className="site-footer-credit">{content.site.footer_credit}.</p>
-            <a className="site-footer-link" href={content.site.source_url} target="_blank" rel="noreferrer noopener">Source code</a>
-          </footer>
-        </LiquidGlass>
+        <footer className="site-footer" aria-label="Footer">
+          <p className="site-footer-credit">{content.site.footer_credit}.</p>
+          <a className="site-footer-link" href={content.site.source_url} target="_blank" rel="noreferrer noopener">Source code</a>
+        </footer>
       </main>
     </div>
   );
