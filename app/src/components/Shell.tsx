@@ -1,39 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import LiquidGlass from 'liquid-glass-react';
 import { useSiteContent } from '../lib/hooks';
 
 const THEME_KEY = 'nd-theme';
 type ThemeMode = 'light' | 'dark';
-type GlassPreset = Omit<
-  React.ComponentProps<typeof LiquidGlass>,
-  'children' | 'className' | 'style' | 'padding' | 'cornerRadius'
->;
-
-const GLASS_PRESETS: Record<ThemeMode, { container: GlassPreset }> = {
-  light: {
-    container: {
-      displacementScale: 42,
-      blurAmount: 11,
-      saturation: 138,
-      aberrationIntensity: 1.4,
-      elasticity: 0.24,
-      overLight: true,
-      mode: 'standard'
-    }
-  },
-  dark: {
-    container: {
-      displacementScale: 38,
-      blurAmount: 13,
-      saturation: 120,
-      aberrationIntensity: 1.6,
-      elasticity: 0.24,
-      overLight: false,
-      mode: 'standard'
-    }
-  }
-};
 
 function initialTheme(): ThemeMode {
   return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
@@ -59,7 +29,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const content = useSiteContent();
   const [theme, setTheme] = useState<ThemeMode>(initialTheme);
-  const presets = GLASS_PRESETS[theme];
 
   const rootName = useMemo(() => {
     const siteName = content.site.name;
@@ -99,20 +68,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="site-shell">
       {topbar}
-      <LiquidGlass
-        {...presets.container}
-        className="site-sidebar-glass glass-fallback glass-container"
-        style={{ width: '100%' }}
-        cornerRadius={12}
-        padding="0"
-      >
-        <aside className="site-sidebar" aria-label="Site navigation">
-          <p className="site-sidebar-label">Folders</p>
-          <Link className="site-nav-link" to="/">home.md</Link>
-          <Link className="site-nav-link" to="/experience/">experience.md</Link>
-          <Link className="site-nav-link" to="/thoughts/">thoughts/</Link>
-        </aside>
-      </LiquidGlass>
+      <aside className="site-sidebar" aria-label="Site navigation">
+        <p className="site-sidebar-label">Folders</p>
+        <Link className="site-nav-link" to="/">home.md</Link>
+        <Link className="site-nav-link" to="/experience/">experience.md</Link>
+        <Link className="site-nav-link" to="/thoughts/">thoughts/</Link>
+      </aside>
       <main className="page">
         {children}
         <footer className="site-footer" aria-label="Footer">
