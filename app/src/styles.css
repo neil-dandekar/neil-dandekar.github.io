@@ -240,6 +240,35 @@ body[data-page="entry"] .site-nav-link[data-node="thoughts"] {
   z-index: 1;
 }
 
+.bg-animation-toggle {
+  position: fixed;
+  right: 0.58rem;
+  bottom: 0.58rem;
+  z-index: 3;
+  width: 1.55rem;
+  height: 1.55rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--rule) 85%, transparent 15%);
+  background: color-mix(in srgb, var(--bg) 84%, transparent 16%);
+  color: var(--muted);
+  font: 600 0.64rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  opacity: 0.52;
+  cursor: pointer;
+  transition:
+    opacity 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+}
+
+.bg-animation-toggle:hover {
+  opacity: 0.85;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 .topbar {
   grid-area: topbar;
   display: flex;
@@ -296,10 +325,7 @@ body[data-page="entry"] .site-nav-link[data-node="thoughts"] {
   border: 1px solid var(--rule);
   border-radius: 999px;
   text-decoration: none;
-  transition:
-    color 120ms ease,
-    border-color 120ms ease,
-    background 120ms ease;
+  transition: none;
 }
 
 .topbar-icon-btn svg {
@@ -329,7 +355,7 @@ body[data-page="entry"] .site-nav-link[data-node="thoughts"] {
   padding: 0.58rem 0;
   background: transparent;
   border: 0;
-  border-top: 1px solid var(--muted);
+  border-top: 1px solid color-mix(in srgb, var(--rule) 85%, transparent 15%);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -714,6 +740,7 @@ body[data-page="entry"] .site-nav-link[data-node="thoughts"] {
 .entry-link:focus-visible,
 .site-nav-link:focus-visible,
 .topbar-icon-btn:focus-visible,
+.bg-animation-toggle:focus-visible,
 .site-footer-link:focus-visible,
 .fs-path-link:focus-visible,
 .theme-toggle:focus-visible {

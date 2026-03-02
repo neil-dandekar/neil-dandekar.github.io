@@ -1,12 +1,21 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useSiteContent } from '../lib/hooks';
+import { HomeBackground } from './HomeBackground';
 
 const THEME_KEY = 'nd-theme';
+const BG_ANIMATION_KEY = 'nd-bg-animation-enabled';
 type ThemeMode = 'light' | 'dark';
 
 function initialTheme(): ThemeMode {
   return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+}
+
+function initialBackgroundEnabled() {
+  const stored = localStorage.getItem(BG_ANIMATION_KEY);
+  if (stored === 'true') return true;
+  if (stored === 'false') return false;
+  return true;
 }
 
 function GithubIcon() {
@@ -29,6 +38,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const content = useSiteContent();
   const [theme, setTheme] = useState<ThemeMode>(initialTheme);
+  const [backgroundEnabled, setBackgroundEnabled] = useState<boolean>(initialBackgroundEnabled);
 
   const rootName = useMemo(() => {
     const siteName = content.site.name;
@@ -36,6 +46,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   }, [content]);
 
   const currentPath = `/${location.pathname.split('/').filter(Boolean).join('/')}`;
+  const isHome = location.pathname === '/';
+  const showBackground = isHome && backgroundEnabled;
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
@@ -43,6 +55,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
     localStorage.setItem(THEME_KEY, next);
     document.documentElement.setAttribute('data-theme', next);
     document.documentElement.style.colorScheme = next;
+  };
+
+  const toggleBackground = () => {
+    const next = !backgroundEnabled;
+    setBackgroundEnabled(next);
+    localStorage.setItem(BG_ANIMATION_KEY, String(next));
   };
 
   const topbar = (
@@ -66,7 +84,18 @@ export function Shell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="site-shell">
+    <>
+      {showBackground ? <HomeBackground /> : null}
+      <button
+        className="bg-animation-toggle"
+        type="button"
+        onClick={toggleBackground}
+        aria-label={backgroundEnabled ? 'Disable background animation' : 'Enable background animation'}
+        aria-pressed={backgroundEnabled}
+      >
+        fx
+      </button>
+      <div className={`site-shell${showBackground ? ' with-home-bg' : ''}`}>
       {topbar}
       <aside className="site-sidebar" aria-label="Site navigation">
         <p className="site-sidebar-label">Folders</p>
@@ -81,6 +110,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <a className="site-footer-link" href={content.site.source_url} target="_blank" rel="noreferrer noopener">Source code</a>
         </footer>
       </main>
-    </div>
+      </div>
+    </>
   );
 }

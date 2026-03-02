@@ -1,13 +1,33 @@
 # neil-dandekar.github.io
 
-## Project layout and editing responsibilities
+## Technical Overview
 
-- **Content authors** edit copy and metadata in `content/`:
-  - Markdown entries in `content/*.md`
-  - Site and entry index YAML in `content/site.yaml` and `content/entries.yaml`
-- **Developers** implement runtime behavior in the React app under `app/src/`.
-- **Deployment static files** (copied into production build output) live in `app/public/`.
-- **Source static assets** are authored in `public/assets/`.
-- **Feature specs and process docs** live in `codex/`.
+This site is a React single-page application built with Vite and deployed to GitHub Pages.
 
-Production deploys through GitHub Pages Actions by building `app/` and publishing `app/dist`.
+### Core stack
+
+- React + TypeScript for UI and app structure
+- Vite for bundling and build output
+- React Router for client-side routing
+- `js-yaml` for loading YAML-based content/config
+- `marked` for markdown-to-HTML rendering
+
+### Content system
+
+- Content and site metadata are file-driven:
+    - `app/public/content/site.yaml`
+    - `app/public/content/entries.yaml`
+    - `app/public/content/*.md`
+- Runtime content loading is handled in `app/src/lib/content.ts`.
+
+### UI + visual systems
+
+- Liquid glass components are implemented with `liquid-glass-react`:
+    - https://github.com/rdev/liquid-glass-react
+- Background animation is powered by Vanta.js:
+    - https://www.vantajs.com/
+
+### Deployment/runtime notes
+
+- GitHub Pages deploys from the built Vite output (`app/dist`) via Actions.
+- `app/public/404.html` is used for SPA deep-link fallback on GitHub Pages.

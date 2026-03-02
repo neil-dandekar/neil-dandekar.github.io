@@ -5,8 +5,8 @@
 Keep the repository organized by ownership and runtime role:
 
 - `app/`: Application runtime code (UI components, route logic, feature modules, shared utilities used by the running app).
-- `content/`: Source content and editorial data (markdown, YAML, structured text, authored copy).
-- `public/`: Static assets served directly (images, icons, downloadable files, static manifests).
+- `app/public/content/`: Source content and editorial data (markdown, YAML, structured text, authored copy).
+- `app/public/assets/`: Static assets served directly (images, icons, downloadable files, static manifests).
 - `codex/`: Engineering process artifacts (specs, implementation notes, migration docs, and feature summaries).
 
 ### Runtime Boundary (React-Only)

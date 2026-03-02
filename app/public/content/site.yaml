@@ -3,11 +3,11 @@ site:
     title_suffix: "Neil Dandekar"
     notebook_label: "Thoughts"
     footer_credit: "Built by Neil"
-    source_url: "https://github.com/neildandekar/neil-dandekar.github.io"
+    source_url: "https://github.com/neil-dandekar/neil-dandekar.github.io"
     socials:
-        github: "https://github.com/neildandekar10"
+        github: "https://github.com/neil-dandekar"
         linkedin: "https://www.linkedin.com/in/neildandekar10/"
-        instagram: "https://www.instagram.com/neildandekar/"
+        instagram: "https://www.instagram.com/neildandekar10/"
         x: "https://x.com/neildandekar10"
 
 home:
