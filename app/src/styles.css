@@ -378,6 +378,257 @@ body[data-page="entry"] .site-nav-link[data-node="thoughts"] {
   color: var(--accent);
 }
 
+.glass-lab-blank {
+  position: relative;
+  min-height: 100vh;
+  padding: 0;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.glass-lab-simple {
+  position: relative;
+  min-height: 100vh;
+  background: #101015;
+}
+
+.glass-lab-blank.with-home-bg {
+  background: transparent;
+}
+
+.glass-lab-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+.glass-lab-simple-glass .glass {
+  width: 100%;
+  height: 100%;
+  padding: 0 !important;
+}
+
+.glass-lab-simple-glass .glass > div {
+  width: 100%;
+  text-shadow: none !important;
+  font: inherit !important;
+}
+
+.glass-lab-empty {
+  width: 100%;
+  height: 100%;
+}
+
+.glass-lab-navbar {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.78rem;
+  padding: 0.5rem 0.72rem;
+}
+
+.glass-lab-path {
+  margin: 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.glass-lab-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+}
+
+.glass-lab-bg-debug-grid {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.24) 0%,
+      rgba(255, 255, 0, 0.24) 20%,
+      rgba(0, 255, 0, 0.24) 40%,
+      rgba(0, 255, 255, 0.24) 60%,
+      rgba(0, 128, 255, 0.24) 80%,
+      rgba(255, 0, 255, 0.24) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.22) 0,
+      rgba(255, 255, 255, 0.22) 1px,
+      transparent 1px,
+      transparent 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.22) 0,
+      rgba(0, 0, 0, 0.22) 1px,
+      transparent 1px,
+      transparent 24px
+    ),
+    radial-gradient(circle at 20% 25%, rgba(255, 120, 0, 0.35), transparent 38%),
+    radial-gradient(circle at 82% 32%, rgba(120, 0, 255, 0.34), transparent 36%),
+    radial-gradient(circle at 50% 80%, rgba(0, 180, 255, 0.3), transparent 38%),
+    #101015;
+}
+
+.glass-lab-bg-vanta-animation {
+  background: transparent;
+}
+
+.glass-lab-bg-flat-dark {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(82, 82, 82, 0.22), transparent 34%),
+    radial-gradient(circle at 82% 28%, rgba(108, 108, 108, 0.18), transparent 36%),
+    radial-gradient(circle at 52% 84%, rgba(92, 92, 92, 0.16), transparent 38%),
+    linear-gradient(140deg, #070707 0%, #141414 52%, #1f1f1f 100%);
+}
+
+.glass-lab-bg-flat-light {
+  background: #eef1f4;
+}
+
+.glass-lab-bg-flat-blue {
+  background: #18304b;
+}
+
+.glass-lab-controls {
+  position: fixed;
+  top: 0.72rem;
+  left: 0.72rem;
+  z-index: 4;
+  width: min(17rem, calc(100vw - 1.44rem));
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--rule) 85%, transparent 15%);
+  border-radius: 0.58rem;
+  background: color-mix(in srgb, var(--bg) 94%, #000 6%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+.glass-lab-controls > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.5rem 0.65rem;
+  color: var(--text);
+  font: 600 0.72rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.glass-lab-controls > summary::-webkit-details-marker {
+  display: none;
+}
+
+.glass-lab-controls-body {
+  display: grid;
+  gap: 0.34rem;
+  padding: 0.45rem 0.65rem 0.65rem;
+  border-top: 1px solid color-mix(in srgb, var(--rule) 85%, transparent 15%);
+}
+
+.glass-lab-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.glass-lab-control-slider-row {
+  grid-template-columns: 1fr;
+  gap: 0.3rem;
+}
+
+.glass-lab-control span {
+  color: var(--text);
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.glass-lab-control-slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.glass-lab-control-slider input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.glass-lab-control-slider output {
+  min-width: 3.2rem;
+  text-align: right;
+  color: var(--text);
+  font: 500 0.76rem/1 var(--font-mono);
+}
+
+.glass-lab-control-number {
+  width: 4.6rem;
+  font: 500 0.76rem/1 var(--font-mono);
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 90%, transparent 10%);
+  border: 1px solid color-mix(in srgb, var(--rule) 90%, transparent 10%);
+  border-radius: 0.34rem;
+  padding: 0.18rem 0.26rem;
+}
+
+.glass-lab-control input,
+.glass-lab-control select {
+  width: 7rem;
+  font: 500 0.78rem/1.2 var(--font-mono);
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 90%, transparent 10%);
+  border: 1px solid color-mix(in srgb, var(--rule) 90%, transparent 10%);
+  border-radius: 0.38rem;
+  padding: 0.24rem 0.3rem;
+}
+
+.glass-lab-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+  color: var(--text);
+  font-size: 0.78rem;
+}
+
+.glass-lab-reset {
+  margin-top: 0.15rem;
+  justify-self: start;
+  font: 600 0.72rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 90%, transparent 10%);
+  border: 1px solid color-mix(in srgb, var(--rule) 90%, transparent 10%);
+  border-radius: 0.4rem;
+  padding: 0.34rem 0.45rem;
+  cursor: pointer;
+}
+
+.glass-lab-reset:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.glass-lab-hint {
+  position: fixed;
+  right: 0.8rem;
+  top: 0.8rem;
+  z-index: 4;
+  margin: 0;
+  color: var(--text);
+  font: 600 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .fs-path {
   margin: 0;
   display: flex;
