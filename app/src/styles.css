@@ -237,6 +237,12 @@ body[data-page="entry"] .site-nav-link[data-node="thoughts"] {
 .site-shell.with-home-bg {
     position: relative;
     z-index: 1;
+    color: var(--text);
+}
+
+.site-shell.with-home-bg .home-intro-title,
+.site-shell.with-home-bg .home-intro-text {
+    color: var(--muted) !important;
 }
 
 .bg-animation-toggle {
@@ -281,6 +287,47 @@ body[data-page="entry"] .site-nav-link[data-node="thoughts"] {
     border-radius: 0.78rem;
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
+}
+
+.topbar-liquid-shell {
+    grid-area: topbar;
+    position: relative;
+    height: 4.35rem;
+}
+
+.topbar-liquid .glass {
+    width: 100%;
+    height: 100%;
+    padding: 0 !important;
+}
+
+.topbar-liquid,
+.topbar-liquid .glass,
+.topbar-liquid .glass > div,
+.topbar-liquid .glass__warp,
+.topbar-social-glass,
+.topbar-social-glass .glass,
+.topbar-social-glass .glass > div,
+.topbar-social-glass .glass__warp {
+    transition: none !important;
+    animation: none !important;
+}
+
+.topbar-liquid .glass > div {
+    width: 100%;
+    height: 100%;
+    text-shadow: none !important;
+    font: inherit !important;
+}
+
+.topbar-liquid-content.topbar {
+    height: 100%;
+    border: 0;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--bg) 86%, transparent 14%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    overflow: hidden;
 }
 
 .topbar-path {
@@ -332,6 +379,18 @@ body[data-page="entry"] .site-nav-link[data-node="thoughts"] {
     height: 1.08rem;
 }
 
+.topbar-social-icon {
+    width: 1.08rem;
+    height: 1.08rem;
+    display: block;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%);
+}
+
+html[data-theme="dark"] .topbar-social-icon {
+    filter: none;
+}
+
 .topbar-icon-btn svg path {
     fill: currentColor;
 }
@@ -343,6 +402,67 @@ body[data-page="entry"] .site-nav-link[data-node="thoughts"] {
 .topbar-icon-btn:hover {
     color: var(--accent);
     border-color: var(--accent);
+}
+
+.topbar-actions-liquid {
+    width: auto;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+}
+
+.topbar-socials-liquid {
+    flex-wrap: nowrap;
+}
+
+.topbar-social-wrap {
+    position: relative;
+    width: 2.9rem;
+    height: 2.9rem;
+    flex: 0 0 auto;
+}
+
+.topbar-social-glass .glass {
+    width: 100%;
+    height: 100%;
+    padding: 0 !important;
+}
+
+.topbar-social-glass .glass > div {
+    width: 100%;
+    height: 100%;
+    text-shadow: none !important;
+    font: inherit !important;
+}
+
+.topbar-social-btn {
+    width: 100% !important;
+    height: 100% !important;
+    border: 0 !important;
+    background: color-mix(in srgb, var(--bg) 86%, transparent 14%) !important;
+    color: var(--text) !important;
+    border-radius: 999px;
+}
+
+.topbar-path-accent {
+    color: var(--text);
+    font-size: 1.01rem;
+    letter-spacing: 0.006em;
+    text-shadow: none;
+}
+
+.topbar-path-accent .fs-prefix {
+    color: inherit;
+    font-weight: 610;
+}
+
+.topbar-path-accent .fs-sep {
+    color: inherit;
+    opacity: 0.9;
+}
+
+.topbar-path-accent .fs-path-current {
+    color: inherit;
+    font-weight: 670;
 }
 
 .site-footer {
@@ -421,6 +541,7 @@ body[data-page="entry"] .site-nav-link[data-node="thoughts"] {
 }
 
 .glass-lab-navbar {
+    --glass-lab-ink: var(--text);
     width: 100%;
     height: 100%;
     display: flex;
@@ -428,26 +549,188 @@ body[data-page="entry"] .site-nav-link[data-node="thoughts"] {
     justify-content: space-between;
     gap: 0.78rem;
     padding: 0.5rem 0.72rem;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--bg) 86%, transparent 14%);
+    color: var(--text);
+    overflow: hidden;
 }
 
-#lab-navbar-content-section {
-  border-radius: inherit;
-  background: color-mix(in srgb, var(--bg) 86%, transparent 14%);
-  color: var(--text);
+.glass-lab-path-ideas {
+    position: relative;
+    z-index: 2;
+    width: min(1100px, calc(100% - 2rem));
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.82rem;
+    padding-bottom: 1.6rem;
+}
+
+.glass-lab-path-idea {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.32rem;
+}
+
+.glass-lab-path-idea-label {
+    margin: 0;
+    display: inline-flex;
+    gap: 0.62rem;
+    align-items: baseline;
+    font-size: 0.82rem;
+    color: var(--text);
+    letter-spacing: 0.01em;
+    width: min(100%, 980px);
+}
+
+.glass-lab-path-idea-description {
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
+}
+
+.glass-lab-idea-glass {
+    max-width: 100%;
 }
 
 .glass-lab-path {
     margin: 0;
     min-width: 0;
+    flex: 1 1 auto;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.glass-lab-path .fs-prefix {
+    color: var(--text);
+    font-weight: 610;
+}
+
+.glass-lab-path .fs-sep {
+    color: color-mix(in srgb, var(--muted) 88%, transparent 12%);
+}
+
+.glass-lab-path .fs-path-current {
+    color: var(--text);
+    font-weight: 620;
+}
+
+.glass-lab-path-chip {
+    padding: 0.34rem 0.62rem;
+    border-radius: 0.62rem;
+    border: 1px solid color-mix(in srgb, var(--rule) 78%, transparent 22%);
+    background: color-mix(in srgb, var(--bg) 84%, transparent 16%);
+    font-size: 0.92rem;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+}
+
+.glass-lab-path-accent {
+    font-size: 1.01rem;
+    letter-spacing: 0.006em;
+    color: var(--glass-lab-ink) !important;
+    text-shadow: none;
+}
+
+.glass-lab-path-accent .fs-prefix {
+    color: var(--glass-lab-ink) !important;
+    font-weight: 610;
+}
+
+.glass-lab-path-accent .fs-sep {
+    color: var(--glass-lab-ink) !important;
+    opacity: 1;
+}
+
+.glass-lab-path-accent .fs-path-current {
+    color: var(--glass-lab-ink) !important;
+    font-weight: 670;
+    text-shadow: none;
+}
+
+.glass-lab-path-terminal {
+    padding: 0.28rem 0.56rem;
+    border-radius: 0.52rem;
+    border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent 30%);
+    background: color-mix(in srgb, var(--bg) 60%, #000 40%);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+}
+
+html[data-theme="dark"] .glass-lab-path-terminal {
+    background: color-mix(in srgb, var(--bg) 46%, #000 54%);
+}
+
+.glass-lab-path-terminal .fs-path-current {
+    color: #83d9b6;
+}
+
+.glass-lab-path-breadcrumbs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.14rem;
+}
+
+.glass-lab-path-breadcrumbs .fs-prefix {
+    color: color-mix(in srgb, #fff 74%, var(--text) 26%);
+    font-weight: 600;
+}
+
+html[data-theme="light"] .glass-lab-path-breadcrumbs .fs-prefix {
+    color: color-mix(in srgb, #fff 44%, var(--text) 56%);
+}
+
+.glass-lab-path-breadcrumbs .fs-sep {
+    color: color-mix(in srgb, var(--muted) 72%, transparent 28%);
+}
+
+.glass-lab-path-breadcrumbs .fs-path-breadcrumb-pair {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.14rem;
+}
+
+.glass-lab-path-breadcrumbs .fs-path-segment {
+    padding: 0.1rem 0.42rem;
+    border-radius: 0.52rem;
+    border: 1px solid color-mix(in srgb, var(--rule) 72%, transparent 28%);
+    background: color-mix(in srgb, var(--bg) 88%, transparent 12%);
+    font-size: 0.8rem;
+    line-height: 1.15;
+    font-weight: 560;
+}
+
+.glass-lab-path-breadcrumbs .fs-path-current {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 56%, var(--rule) 44%);
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg) 86%);
 }
 
 .glass-lab-actions {
     display: inline-flex;
     align-items: center;
     gap: 0.72rem;
+    flex: 0 0 auto;
+    width: auto;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+}
+
+.glass-lab-navbar .topbar-socials {
+    flex-wrap: nowrap;
+}
+
+.glass-lab-navbar .topbar-utility {
+    padding-left: 0.7rem;
+    margin-left: 0.12rem;
+    border-left: 1px solid color-mix(in srgb, var(--rule) 86%, transparent 14%);
 }
 
 .glass-lab-social-wrap {
@@ -475,8 +758,20 @@ body[data-page="entry"] .site-nav-link[data-node="thoughts"] {
     height: 100% !important;
     border: 0 !important;
     background: color-mix(in srgb, var(--bg) 86%, transparent 14%) !important;
-    color: var(--text);
+    color: var(--glass-lab-ink) !important;
     border-radius: 999px;
+}
+
+.glass-lab-social-icon {
+    width: 1.08rem;
+    height: 1.08rem;
+    display: block;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%);
+}
+
+html[data-theme="dark"] .glass-lab-social-icon {
+    filter: none;
 }
 
 .glass-lab-social-btn:hover {
@@ -661,6 +956,33 @@ body[data-page="entry"] .site-nav-link[data-node="thoughts"] {
     font-size: 0.78rem;
 }
 
+.glass-lab-variant-row {
+    margin-top: 0.2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.glass-lab-variant-label {
+    margin: 0;
+    display: grid;
+    gap: 0.1rem;
+    color: var(--text);
+}
+
+.glass-lab-variant-label span:first-child {
+    font: 600 0.72rem/1.2 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.glass-lab-variant-label span:last-child {
+    color: var(--muted);
+    font: 500 0.72rem/1.2 var(--font-mono);
+    letter-spacing: 0.02em;
+}
+
 .glass-lab-reset {
     margin-top: 0.15rem;
     justify-self: start;
@@ -739,6 +1061,27 @@ body[data-page="entry"] .site-nav-link[data-node="thoughts"] {
     font-size: clamp(1.45rem, 2.2vw, 1.9rem);
     line-height: 1.25;
     font-weight: 600;
+}
+
+.home-intro-title {
+    margin: 0 0 0.8rem;
+    font-family: var(--font-sans);
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.home-intro-text {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.68;
+    color: var(--muted);
+}
+
+.home-intro-text + .home-intro-text {
+    margin-top: 1rem;
 }
 
 .home-intro {
@@ -1290,6 +1633,33 @@ body[data-page="thoughts"] .sort-wrap {
         margin-left: 0;
     }
 
+    .topbar-liquid-shell {
+        height: 4.35rem;
+    }
+
+    .topbar-liquid-content.topbar {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .topbar-liquid-content .topbar-path {
+        width: auto;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+
+    .topbar-liquid-content .topbar-actions {
+        width: auto;
+        justify-content: flex-start;
+    }
+
+    .topbar-liquid-content .topbar-utility {
+        border-left: 1px solid color-mix(in srgb, var(--rule) 86%, transparent 14%);
+        padding-left: 0.7rem;
+        margin-left: 0.12rem;
+    }
+
     .site-footer {
         width: 100%;
         margin-left: 0;
@@ -1320,6 +1690,40 @@ body[data-page="thoughts"] .sort-wrap {
     .topbar-utility {
         border-left: 0;
         padding-left: 0;
+    }
+
+    .topbar-liquid-shell {
+        height: 3.9rem;
+    }
+
+    .topbar-liquid-content.topbar {
+        padding: 0.44rem 0.56rem;
+        gap: 0.56rem;
+    }
+
+    .topbar-liquid-content .topbar-actions {
+        flex-wrap: nowrap;
+        row-gap: 0;
+        gap: 0.46rem;
+    }
+
+    .topbar-liquid-content .topbar-socials {
+        gap: 0.32rem;
+    }
+
+    .topbar-liquid-content .topbar-utility {
+        border-left: 1px solid color-mix(in srgb, var(--rule) 86%, transparent 14%);
+        padding-left: 0.5rem;
+    }
+
+    .topbar-liquid-content .topbar-icon-btn,
+    .topbar-liquid-content .topbar-social-wrap {
+        width: 2.55rem;
+        height: 2.55rem;
+    }
+
+    .topbar-liquid-content .theme-icon {
+        font-size: 1.08rem;
     }
 
     .finder-toolbar {

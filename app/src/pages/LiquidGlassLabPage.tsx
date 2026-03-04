@@ -28,6 +28,8 @@ type BackgroundVariant =
     | "flat-light"
     | "flat-blue";
 
+type PathStyleVariant = "chip" | "accent" | "terminal" | "breadcrumbs";
+
 type SliderControlProps = {
     label: string;
     value: number;
@@ -45,57 +47,6 @@ function initialTheme(): ThemeMode {
     return document.documentElement.getAttribute("data-theme") === "light"
         ? "light"
         : "dark";
-}
-
-function GithubIcon() {
-    return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.21.68-.48v-1.7c-2.77.6-3.35-1.17-3.35-1.17-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.54 1.03 1.54 1.03.9 1.53 2.35 1.09 2.92.83.09-.64.35-1.09.63-1.34-2.21-.25-4.53-1.1-4.53-4.91 0-1.09.39-1.98 1.02-2.67-.1-.25-.44-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.5 9.5 0 0 1 12 6.8c.85 0 1.71.11 2.51.32 1.91-1.29 2.74-1.02 2.74-1.02.55 1.37.21 2.39.11 2.64.64.69 1.02 1.58 1.02 2.67 0 3.82-2.32 4.66-4.54 4.9.36.31.67.92.67 1.86v2.84c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
-        </svg>
-    );
-}
-
-function LinkedinIcon() {
-    return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6.94 8.5H3.56V20h3.38V8.5Zm.22-3.56A1.94 1.94 0 1 0 3.3 4.94a1.94 1.94 0 0 0 3.86 0ZM20.7 13.2c0-3.06-1.63-4.48-3.8-4.48-1.75 0-2.54.96-2.98 1.64V8.5h-3.38V20h3.38v-6.38c0-.34.03-.68.13-.93.27-.68.88-1.38 1.9-1.38 1.35 0 1.9 1.03 1.9 2.55V20h3.38v-6.8Z" />
-        </svg>
-    );
-}
-
-function InstagramIcon() {
-    return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect
-                x="3.5"
-                y="3.5"
-                width="17"
-                height="17"
-                rx="5"
-                ry="5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-            />
-            <circle
-                cx="12"
-                cy="12"
-                r="4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-            />
-            <circle cx="17.3" cy="6.8" r="1.2" />
-        </svg>
-    );
-}
-
-function XIcon() {
-    return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5.3 4h4.3l3.07 4.34L16.58 4h2.1l-5.08 5.78L19.3 20H15l-3.3-4.67L7.62 20h-2.1l5.15-5.87L5.3 4Z" />
-        </svg>
-    );
 }
 
 function initialSettings(): GlassSettings {
@@ -190,7 +141,8 @@ export function LiquidGlassLabPage() {
     const [settings, setSettings] = useState<GlassSettings>(initialSettings);
     const [theme, setTheme] = useState<ThemeMode>(initialTheme);
     const [backgroundVariant, setBackgroundVariant] =
-        useState<BackgroundVariant>("debug-grid");
+        useState<BackgroundVariant>("vanta-animation");
+    const [activePathIdeaIndex, setActivePathIdeaIndex] = useState(1);
     const [mouseState, setMouseState] = useState({
         x: settings.centerX,
         y: settings.centerY,
@@ -269,7 +221,68 @@ export function LiquidGlassLabPage() {
         });
     };
 
-    const currentPath = `/${location.pathname.split("/").filter(Boolean).join("/")}`;
+    const pathSegments = location.pathname.split("/").filter(Boolean);
+    const currentPath = `/${pathSegments.join("/")}`;
+    const currentLeaf =
+        pathSegments.length === 0 ? "home" : pathSegments.join("/");
+
+    const socialEntries = [
+        {
+            key: "github",
+            href: content.site.socials.github,
+            label: "GitHub",
+            iconSrc: "/assets/socials/github.svg",
+        },
+        {
+            key: "linkedin",
+            href: content.site.socials.linkedin,
+            label: "LinkedIn",
+            iconSrc: "/assets/socials/linkedin.svg",
+        },
+        {
+            key: "instagram",
+            href: content.site.socials.instagram,
+            label: "Instagram",
+            iconSrc: "/assets/socials/instagram.svg",
+        },
+        {
+            key: "x",
+            href: content.site.socials.x,
+            label: "X",
+            iconSrc: "/assets/socials/twitter.svg",
+        },
+    ] as const;
+
+    const pathIdeas: ReadonlyArray<{
+        key: PathStyleVariant;
+        label: string;
+        description: string;
+    }> = [
+        {
+            key: "chip",
+            label: "Idea A: Micro-Glass Chip",
+            description: "Subtle plated badge",
+        },
+        {
+            key: "accent",
+            label: "Idea B: Accent Current Segment",
+            description: "Current path gets emphasis",
+        },
+        {
+            key: "terminal",
+            label: "Idea C: Terminal Strip",
+            description: "Monospace shell style",
+        },
+        {
+            key: "breadcrumbs",
+            label: "Idea D: Breadcrumb Pills",
+            description: "Each segment as a pill",
+        },
+    ];
+    const activePathIdea = pathIdeas[activePathIdeaIndex];
+    const cyclePathIdea = () => {
+        setActivePathIdeaIndex((prev) => (prev + 1) % pathIdeas.length);
+    };
 
     const toggleTheme = () => {
         const next = theme === "dark" ? "light" : "dark";
@@ -277,6 +290,263 @@ export function LiquidGlassLabPage() {
         localStorage.setItem(THEME_KEY, next);
         document.documentElement.setAttribute("data-theme", next);
         document.documentElement.style.colorScheme = next;
+    };
+
+    const renderPathText = (
+        variant: PathStyleVariant | "plain",
+        withDebugIds: boolean,
+    ) => {
+        const pathId = withDebugIds ? "lab-navbar-path" : undefined;
+        if (variant === "plain") {
+            return (
+                <p
+                    id={pathId}
+                    className="fs-path glass-lab-path"
+                >{`neildandekar${currentPath || "/"}`}</p>
+            );
+        }
+
+        if (variant === "breadcrumbs") {
+            return (
+                <p
+                    id={pathId}
+                    className="fs-path glass-lab-path glass-lab-path-breadcrumbs"
+                >
+                    <span className="fs-prefix">neildandekar</span>
+                    {pathSegments.length === 0 ? (
+                        <>
+                            <span className="fs-sep">/</span>
+                            <span className="fs-path-segment fs-path-current">
+                                home
+                            </span>
+                        </>
+                    ) : (
+                        pathSegments.map((segment, index) => (
+                            <span
+                                key={`${segment}-${index}`}
+                                className="fs-path-breadcrumb-pair"
+                            >
+                                <span className="fs-sep">/</span>
+                                <span
+                                    className={`fs-path-segment${
+                                        index === pathSegments.length - 1
+                                            ? " fs-path-current"
+                                            : ""
+                                    }`}
+                                >
+                                    {segment}
+                                </span>
+                            </span>
+                        ))
+                    )}
+                </p>
+            );
+        }
+
+        return (
+            <p
+                id={pathId}
+                className={`fs-path glass-lab-path glass-lab-path-${variant}`}
+            >
+                <span className="fs-prefix">neildandekar</span>
+                <span className="fs-sep">/</span>
+                <span className="fs-path-current">{currentLeaf}</span>
+            </p>
+        );
+    };
+
+    const renderSocialButton = (
+        entry: (typeof socialEntries)[number],
+        withDebugIds: boolean,
+        useGlobalMouse: boolean,
+    ) => {
+        const mouseProps = useGlobalMouse
+            ? {
+                  globalMousePos: { x: mouseState.x, y: mouseState.y },
+                  mouseOffset: {
+                      x: mouseState.offsetX,
+                      y: mouseState.offsetY,
+                  },
+              }
+            : {};
+
+        return (
+            <div
+                id={withDebugIds ? `lab-social-wrap-${entry.key}` : undefined}
+                className="glass-lab-social-wrap"
+                key={entry.key}
+            >
+                <LiquidGlass
+                    className={`glass-lab-social-glass${
+                        withDebugIds
+                            ? ` glass-lab-social-${entry.key}-liquid`
+                            : ""
+                    }`}
+                    style={{
+                        position: "absolute",
+                        top: "50%",
+                        left: "50%",
+                        width: "100%",
+                        height: "100%",
+                    }}
+                    cornerRadius={999}
+                    mode={settings.mode}
+                    blurAmount={Math.max(0.02, settings.blurAmount * 0.9)}
+                    saturation={settings.saturation}
+                    displacementScale={Math.max(
+                        12,
+                        Math.round(settings.displacementScale * 0.65),
+                    )}
+                    aberrationIntensity={Math.max(
+                        0.5,
+                        settings.aberrationIntensity * 0.8,
+                    )}
+                    elasticity={settings.elasticity}
+                    overLight={settings.overLight}
+                    padding="0"
+                    {...mouseProps}
+                >
+                    <a
+                        id={
+                            withDebugIds
+                                ? `lab-social-btn-${entry.key}`
+                                : undefined
+                        }
+                        className="topbar-icon-btn glass-lab-social-btn"
+                        href={entry.href}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        aria-label={entry.label}
+                    >
+                        <img
+                            className="glass-lab-social-icon"
+                            src={entry.iconSrc}
+                            alt=""
+                            aria-hidden="true"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    </a>
+                </LiquidGlass>
+            </div>
+        );
+    };
+
+    const renderThemeButton = (
+        withDebugIds: boolean,
+        useGlobalMouse: boolean,
+    ) => {
+        const mouseProps = useGlobalMouse
+            ? {
+                  globalMousePos: { x: mouseState.x, y: mouseState.y },
+                  mouseOffset: {
+                      x: mouseState.offsetX,
+                      y: mouseState.offsetY,
+                  },
+              }
+            : {};
+
+        return (
+            <div
+                id={withDebugIds ? "lab-social-wrap-theme" : undefined}
+                className="glass-lab-social-wrap"
+            >
+                <LiquidGlass
+                    className={`glass-lab-social-glass${
+                        withDebugIds ? " glass-lab-social-theme-liquid" : ""
+                    }`}
+                    style={{
+                        position: "absolute",
+                        top: "50%",
+                        left: "50%",
+                        width: "100%",
+                        height: "100%",
+                    }}
+                    cornerRadius={999}
+                    mode={settings.mode}
+                    blurAmount={Math.max(0.02, settings.blurAmount * 0.9)}
+                    saturation={settings.saturation}
+                    displacementScale={Math.max(
+                        12,
+                        Math.round(settings.displacementScale * 0.65),
+                    )}
+                    aberrationIntensity={Math.max(
+                        0.5,
+                        settings.aberrationIntensity * 0.8,
+                    )}
+                    elasticity={settings.elasticity}
+                    overLight={settings.overLight}
+                    padding="0"
+                    {...mouseProps}
+                >
+                    <button
+                        id={withDebugIds ? "lab-theme-toggle" : undefined}
+                        className="theme-toggle topbar-icon-btn glass-lab-social-btn"
+                        type="button"
+                        onClick={toggleTheme}
+                        aria-label="Toggle theme"
+                        aria-pressed={theme === "dark"}
+                    >
+                        <span
+                            className="theme-icon theme-sun"
+                            aria-hidden="true"
+                        >
+                            ☀
+                        </span>
+                        <span
+                            className="theme-icon theme-moon"
+                            aria-hidden="true"
+                        >
+                            ☾
+                        </span>
+                    </button>
+                </LiquidGlass>
+            </div>
+        );
+    };
+
+    const renderNavbarActions = (
+        withDebugIds: boolean,
+        useGlobalMouse: boolean,
+    ) => {
+        return (
+            <div
+                id={withDebugIds ? "lab-navbar-actions" : undefined}
+                className="topbar-actions glass-lab-actions"
+            >
+                <div
+                    id={withDebugIds ? "lab-navbar-socials" : undefined}
+                    className="topbar-socials"
+                >
+                    {socialEntries.map((entry) =>
+                        renderSocialButton(entry, withDebugIds, useGlobalMouse),
+                    )}
+                </div>
+                <div
+                    id={withDebugIds ? "lab-navbar-utility" : undefined}
+                    className="topbar-utility"
+                >
+                    {renderThemeButton(withDebugIds, useGlobalMouse)}
+                </div>
+            </div>
+        );
+    };
+
+    const renderNavbar = (
+        variant: PathStyleVariant | "plain",
+        withDebugIds: boolean,
+        useGlobalMouse: boolean,
+    ) => {
+        return (
+            <section
+                id={withDebugIds ? "lab-navbar-content-section" : undefined}
+                className="glass-lab-navbar"
+                aria-label="Liquid glass navbar preview"
+            >
+                {renderPathText(variant, withDebugIds)}
+                {renderNavbarActions(withDebugIds, useGlobalMouse)}
+            </section>
+        );
     };
 
     return (
@@ -453,6 +723,19 @@ export function LiquidGlassLabPage() {
                         />
                         <span>over light background</span>
                     </label>
+                    <div className="glass-lab-variant-row">
+                        <p className="glass-lab-variant-label">
+                            <span>{activePathIdea.label}</span>
+                            <span>{activePathIdea.description}</span>
+                        </p>
+                        <button
+                            className="glass-lab-reset"
+                            type="button"
+                            onClick={cyclePathIdea}
+                        >
+                            next path style
+                        </button>
+                    </div>
                     <button
                         className="glass-lab-reset"
                         type="button"
@@ -485,306 +768,7 @@ export function LiquidGlassLabPage() {
                 mouseOffset={{ x: mouseState.offsetX, y: mouseState.offsetY }}
                 padding="0"
             >
-                <section
-                    id="lab-navbar-content-section"
-                    className="glass-lab-navbar"
-                    aria-label="Liquid glass navbar preview"
-                >
-                    <p
-                        id="lab-navbar-path"
-                        className="fs-path glass-lab-path"
-                    >{`neildandekar${currentPath || "/"}`}</p>
-                    <div
-                        id="lab-navbar-actions"
-                        className="topbar-actions glass-lab-actions"
-                    >
-                        <div id="lab-navbar-socials" className="topbar-socials">
-                            <div
-                                id="lab-social-wrap-github"
-                                className="glass-lab-social-wrap"
-                            >
-                                <LiquidGlass
-                                    className="glass-lab-social-glass glass-lab-social-github-liquid"
-                                    style={{
-                                        position: "absolute",
-                                        top: "50%",
-                                        left: "50%",
-                                        width: "100%",
-                                        height: "100%",
-                                    }}
-                                    cornerRadius={999}
-                                    mode={settings.mode}
-                                    blurAmount={Math.max(
-                                        0.02,
-                                        settings.blurAmount * 0.9,
-                                    )}
-                                    saturation={settings.saturation}
-                                    displacementScale={Math.max(
-                                        12,
-                                        Math.round(
-                                            settings.displacementScale * 0.65,
-                                        ),
-                                    )}
-                                    aberrationIntensity={Math.max(
-                                        0.5,
-                                        settings.aberrationIntensity * 0.8,
-                                    )}
-                                    elasticity={settings.elasticity}
-                                    overLight={settings.overLight}
-                                    globalMousePos={{
-                                        x: mouseState.x,
-                                        y: mouseState.y,
-                                    }}
-                                    mouseOffset={{
-                                        x: mouseState.offsetX,
-                                        y: mouseState.offsetY,
-                                    }}
-                                    padding="0"
-                                >
-                                    <a
-                                        id="lab-social-btn-github"
-                                        className="topbar-icon-btn glass-lab-social-btn"
-                                        href={content.site.socials.github}
-                                        target="_blank"
-                                        rel="noreferrer noopener"
-                                        aria-label="GitHub"
-                                    >
-                                        <GithubIcon />
-                                    </a>
-                                </LiquidGlass>
-                            </div>
-                            <div
-                                id="lab-social-wrap-linkedin"
-                                className="glass-lab-social-wrap"
-                            >
-                                <LiquidGlass
-                                    className="glass-lab-social-glass glass-lab-social-linkedin-liquid"
-                                    style={{
-                                        position: "absolute",
-                                        top: "50%",
-                                        left: "50%",
-                                        width: "100%",
-                                        height: "100%",
-                                    }}
-                                    cornerRadius={999}
-                                    mode={settings.mode}
-                                    blurAmount={Math.max(
-                                        0.02,
-                                        settings.blurAmount * 0.9,
-                                    )}
-                                    saturation={settings.saturation}
-                                    displacementScale={Math.max(
-                                        12,
-                                        Math.round(
-                                            settings.displacementScale * 0.65,
-                                        ),
-                                    )}
-                                    aberrationIntensity={Math.max(
-                                        0.5,
-                                        settings.aberrationIntensity * 0.8,
-                                    )}
-                                    elasticity={settings.elasticity}
-                                    overLight={settings.overLight}
-                                    globalMousePos={{
-                                        x: mouseState.x,
-                                        y: mouseState.y,
-                                    }}
-                                    mouseOffset={{
-                                        x: mouseState.offsetX,
-                                        y: mouseState.offsetY,
-                                    }}
-                                    padding="0"
-                                >
-                                    <a
-                                        id="lab-social-btn-linkedin"
-                                        className="topbar-icon-btn glass-lab-social-btn"
-                                        href={content.site.socials.linkedin}
-                                        target="_blank"
-                                        rel="noreferrer noopener"
-                                        aria-label="LinkedIn"
-                                    >
-                                        <LinkedinIcon />
-                                    </a>
-                                </LiquidGlass>
-                            </div>
-                            <div
-                                id="lab-social-wrap-instagram"
-                                className="glass-lab-social-wrap"
-                            >
-                                <LiquidGlass
-                                    className="glass-lab-social-glass glass-lab-social-instagram-liquid"
-                                    style={{
-                                        position: "absolute",
-                                        top: "50%",
-                                        left: "50%",
-                                        width: "100%",
-                                        height: "100%",
-                                    }}
-                                    cornerRadius={999}
-                                    mode={settings.mode}
-                                    blurAmount={Math.max(
-                                        0.02,
-                                        settings.blurAmount * 0.9,
-                                    )}
-                                    saturation={settings.saturation}
-                                    displacementScale={Math.max(
-                                        12,
-                                        Math.round(
-                                            settings.displacementScale * 0.65,
-                                        ),
-                                    )}
-                                    aberrationIntensity={Math.max(
-                                        0.5,
-                                        settings.aberrationIntensity * 0.8,
-                                    )}
-                                    elasticity={settings.elasticity}
-                                    overLight={settings.overLight}
-                                    globalMousePos={{
-                                        x: mouseState.x,
-                                        y: mouseState.y,
-                                    }}
-                                    mouseOffset={{
-                                        x: mouseState.offsetX,
-                                        y: mouseState.offsetY,
-                                    }}
-                                    padding="0"
-                                >
-                                    <a
-                                        id="lab-social-btn-instagram"
-                                        className="topbar-icon-btn glass-lab-social-btn"
-                                        href={content.site.socials.instagram}
-                                        target="_blank"
-                                        rel="noreferrer noopener"
-                                        aria-label="Instagram"
-                                    >
-                                        <InstagramIcon />
-                                    </a>
-                                </LiquidGlass>
-                            </div>
-                            <div
-                                id="lab-social-wrap-x"
-                                className="glass-lab-social-wrap"
-                            >
-                                <LiquidGlass
-                                    className="glass-lab-social-glass glass-lab-social-x-liquid"
-                                    style={{
-                                        position: "absolute",
-                                        top: "50%",
-                                        left: "50%",
-                                        width: "100%",
-                                        height: "100%",
-                                    }}
-                                    cornerRadius={999}
-                                    mode={settings.mode}
-                                    blurAmount={Math.max(
-                                        0.02,
-                                        settings.blurAmount * 0.9,
-                                    )}
-                                    saturation={settings.saturation}
-                                    displacementScale={Math.max(
-                                        12,
-                                        Math.round(
-                                            settings.displacementScale * 0.65,
-                                        ),
-                                    )}
-                                    aberrationIntensity={Math.max(
-                                        0.5,
-                                        settings.aberrationIntensity * 0.8,
-                                    )}
-                                    elasticity={settings.elasticity}
-                                    overLight={settings.overLight}
-                                    globalMousePos={{
-                                        x: mouseState.x,
-                                        y: mouseState.y,
-                                    }}
-                                    mouseOffset={{
-                                        x: mouseState.offsetX,
-                                        y: mouseState.offsetY,
-                                    }}
-                                    padding="0"
-                                >
-                                    <a
-                                        id="lab-social-btn-x"
-                                        className="topbar-icon-btn glass-lab-social-btn"
-                                        href={content.site.socials.x}
-                                        target="_blank"
-                                        rel="noreferrer noopener"
-                                        aria-label="X"
-                                    >
-                                        <XIcon />
-                                    </a>
-                                </LiquidGlass>
-                            </div>
-                        </div>
-                        <div id="lab-navbar-utility" className="topbar-utility">
-                            <div
-                                id="lab-social-wrap-theme"
-                                className="glass-lab-social-wrap"
-                            >
-                                <LiquidGlass
-                                    className="glass-lab-social-glass glass-lab-social-theme-liquid"
-                                    style={{
-                                        position: "absolute",
-                                        top: "50%",
-                                        left: "50%",
-                                        width: "100%",
-                                        height: "100%",
-                                    }}
-                                    cornerRadius={999}
-                                    mode={settings.mode}
-                                    blurAmount={Math.max(
-                                        0.02,
-                                        settings.blurAmount * 0.9,
-                                    )}
-                                    saturation={settings.saturation}
-                                    displacementScale={Math.max(
-                                        12,
-                                        Math.round(
-                                            settings.displacementScale * 0.65,
-                                        ),
-                                    )}
-                                    aberrationIntensity={Math.max(
-                                        0.5,
-                                        settings.aberrationIntensity * 0.8,
-                                    )}
-                                    elasticity={settings.elasticity}
-                                    overLight={settings.overLight}
-                                    globalMousePos={{
-                                        x: mouseState.x,
-                                        y: mouseState.y,
-                                    }}
-                                    mouseOffset={{
-                                        x: mouseState.offsetX,
-                                        y: mouseState.offsetY,
-                                    }}
-                                    padding="0"
-                                >
-                                    <button
-                                        id="lab-theme-toggle"
-                                        className="theme-toggle topbar-icon-btn glass-lab-social-btn"
-                                        type="button"
-                                        onClick={toggleTheme}
-                                        aria-label="Toggle theme"
-                                        aria-pressed={theme === "dark"}
-                                    >
-                                        <span
-                                            className="theme-icon theme-sun"
-                                            aria-hidden="true"
-                                        >
-                                            ☀
-                                        </span>
-                                        <span
-                                            className="theme-icon theme-moon"
-                                            aria-hidden="true"
-                                        >
-                                            ☾
-                                        </span>
-                                    </button>
-                                </LiquidGlass>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                {renderNavbar(activePathIdea.key, true, true)}
             </LiquidGlass>
         </main>
     );
