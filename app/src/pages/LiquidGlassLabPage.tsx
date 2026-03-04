@@ -101,8 +101,8 @@ function XIcon() {
 function initialSettings(): GlassSettings {
     return {
         centerX: 800,
-        centerY: 220,
-        width: 760,
+        centerY: 100,
+        width: 800,
         height: 72,
         cornerRadius: 14,
         mode: "standard",
@@ -110,7 +110,7 @@ function initialSettings(): GlassSettings {
         blurAmount: 0.08,
         saturation: 128,
         aberrationIntensity: 2,
-        elasticity: 0.067,
+        elasticity: 0.03,
         overLight: false,
     };
 }
@@ -121,7 +121,6 @@ function SliderControl({
     min,
     max,
     step,
-    precision = 0,
     onChange,
 }: SliderControlProps) {
     return (
@@ -150,6 +149,41 @@ function SliderControl({
     );
 }
 
+function assignLiquidGlassDebugIds(
+    rootSelector: string,
+    idPrefix: string,
+): void {
+    const root = document.querySelector<HTMLElement>(rootSelector);
+    if (!root) {
+        return;
+    }
+
+    root.id = `${idPrefix}-root`;
+
+    const glass = root.querySelector<HTMLElement>(".glass");
+    if (!glass) {
+        return;
+    }
+
+    glass.id = `${idPrefix}-glass`;
+
+    const warp = glass.querySelector<HTMLElement>(".glass__warp");
+    if (warp) {
+        warp.id = `${idPrefix}-warp`;
+    }
+
+    const content = Array.from(glass.children).find((child) => {
+        return (
+            child instanceof HTMLElement &&
+            !child.classList.contains("glass__warp")
+        );
+    }) as HTMLElement | undefined;
+
+    if (content) {
+        content.id = `${idPrefix}-content`;
+    }
+}
+
 export function LiquidGlassLabPage() {
     const content = useSiteContent();
     const location = useLocation();
@@ -176,6 +210,33 @@ export function LiquidGlassLabPage() {
         });
     }, [settings.centerX, settings.centerY, settings.width, settings.height]);
 
+    useEffect(() => {
+        assignLiquidGlassDebugIds(
+            ".glass-lab-navbar-liquid",
+            "lab-navbar-liquid",
+        );
+        assignLiquidGlassDebugIds(
+            ".glass-lab-social-github-liquid",
+            "lab-social-github-liquid",
+        );
+        assignLiquidGlassDebugIds(
+            ".glass-lab-social-linkedin-liquid",
+            "lab-social-linkedin-liquid",
+        );
+        assignLiquidGlassDebugIds(
+            ".glass-lab-social-instagram-liquid",
+            "lab-social-instagram-liquid",
+        );
+        assignLiquidGlassDebugIds(
+            ".glass-lab-social-x-liquid",
+            "lab-social-x-liquid",
+        );
+        assignLiquidGlassDebugIds(
+            ".glass-lab-social-theme-liquid",
+            "lab-social-theme-liquid",
+        );
+    });
+
     const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
         const dx = event.clientX - settings.centerX;
         const dy = event.clientY - settings.centerY;
@@ -187,7 +248,9 @@ export function LiquidGlassLabPage() {
         const edgeDistance = Math.hypot(edgeDistanceX, edgeDistanceY);
         const activationZone = 200;
         const fade =
-            edgeDistance > activationZone ? 0 : 1 - edgeDistance / activationZone;
+            edgeDistance > activationZone
+                ? 0
+                : 1 - edgeDistance / activationZone;
 
         setMouseState({
             x: event.clientX,
@@ -242,10 +305,10 @@ export function LiquidGlassLabPage() {
                                 )
                             }
                         >
-                            <option value="debug-grid">debug grid</option>
                             <option value="vanta-animation">
                                 vanta animation
                             </option>
+                            <option value="debug-grid">debug grid</option>
                             <option value="flat-dark">flat dark</option>
                             <option value="flat-light">flat light</option>
                             <option value="flat-blue">flat blue</option>
@@ -402,7 +465,7 @@ export function LiquidGlassLabPage() {
             <p className="glass-lab-hint">liquid glass lab</p>
             <LiquidGlass
                 key={`${settings.width}-${settings.height}-${settings.cornerRadius}-${settings.mode}-${settings.displacementScale}-${settings.blurAmount}-${settings.saturation}-${settings.aberrationIntensity}-${settings.elasticity}-${settings.overLight}`}
-                className="glass-lab-simple-glass"
+                className="glass-lab-simple-glass glass-lab-navbar-liquid"
                 style={{
                     width: `${settings.width}px`,
                     height: `${settings.height}px`,
@@ -423,70 +486,302 @@ export function LiquidGlassLabPage() {
                 padding="0"
             >
                 <section
+                    id="lab-navbar-content-section"
                     className="glass-lab-navbar"
                     aria-label="Liquid glass navbar preview"
                 >
-                    <p className="fs-path glass-lab-path">{`neildandekar${currentPath || "/"}`}</p>
-                    <div className="topbar-actions glass-lab-actions">
-                        <div className="topbar-socials">
-                            <a
-                                className="topbar-icon-btn"
-                                href={content.site.socials.github}
-                                target="_blank"
-                                rel="noreferrer noopener"
-                                aria-label="GitHub"
+                    <p
+                        id="lab-navbar-path"
+                        className="fs-path glass-lab-path"
+                    >{`neildandekar${currentPath || "/"}`}</p>
+                    <div
+                        id="lab-navbar-actions"
+                        className="topbar-actions glass-lab-actions"
+                    >
+                        <div id="lab-navbar-socials" className="topbar-socials">
+                            <div
+                                id="lab-social-wrap-github"
+                                className="glass-lab-social-wrap"
                             >
-                                <GithubIcon />
-                            </a>
-                            <a
-                                className="topbar-icon-btn"
-                                href={content.site.socials.linkedin}
-                                target="_blank"
-                                rel="noreferrer noopener"
-                                aria-label="LinkedIn"
+                                <LiquidGlass
+                                    className="glass-lab-social-glass glass-lab-social-github-liquid"
+                                    style={{
+                                        position: "absolute",
+                                        top: "50%",
+                                        left: "50%",
+                                        width: "100%",
+                                        height: "100%",
+                                    }}
+                                    cornerRadius={999}
+                                    mode={settings.mode}
+                                    blurAmount={Math.max(
+                                        0.02,
+                                        settings.blurAmount * 0.9,
+                                    )}
+                                    saturation={settings.saturation}
+                                    displacementScale={Math.max(
+                                        12,
+                                        Math.round(
+                                            settings.displacementScale * 0.65,
+                                        ),
+                                    )}
+                                    aberrationIntensity={Math.max(
+                                        0.5,
+                                        settings.aberrationIntensity * 0.8,
+                                    )}
+                                    elasticity={settings.elasticity}
+                                    overLight={settings.overLight}
+                                    globalMousePos={{
+                                        x: mouseState.x,
+                                        y: mouseState.y,
+                                    }}
+                                    mouseOffset={{
+                                        x: mouseState.offsetX,
+                                        y: mouseState.offsetY,
+                                    }}
+                                    padding="0"
+                                >
+                                    <a
+                                        id="lab-social-btn-github"
+                                        className="topbar-icon-btn glass-lab-social-btn"
+                                        href={content.site.socials.github}
+                                        target="_blank"
+                                        rel="noreferrer noopener"
+                                        aria-label="GitHub"
+                                    >
+                                        <GithubIcon />
+                                    </a>
+                                </LiquidGlass>
+                            </div>
+                            <div
+                                id="lab-social-wrap-linkedin"
+                                className="glass-lab-social-wrap"
                             >
-                                <LinkedinIcon />
-                            </a>
-                            <a
-                                className="topbar-icon-btn"
-                                href={content.site.socials.instagram}
-                                target="_blank"
-                                rel="noreferrer noopener"
-                                aria-label="Instagram"
+                                <LiquidGlass
+                                    className="glass-lab-social-glass glass-lab-social-linkedin-liquid"
+                                    style={{
+                                        position: "absolute",
+                                        top: "50%",
+                                        left: "50%",
+                                        width: "100%",
+                                        height: "100%",
+                                    }}
+                                    cornerRadius={999}
+                                    mode={settings.mode}
+                                    blurAmount={Math.max(
+                                        0.02,
+                                        settings.blurAmount * 0.9,
+                                    )}
+                                    saturation={settings.saturation}
+                                    displacementScale={Math.max(
+                                        12,
+                                        Math.round(
+                                            settings.displacementScale * 0.65,
+                                        ),
+                                    )}
+                                    aberrationIntensity={Math.max(
+                                        0.5,
+                                        settings.aberrationIntensity * 0.8,
+                                    )}
+                                    elasticity={settings.elasticity}
+                                    overLight={settings.overLight}
+                                    globalMousePos={{
+                                        x: mouseState.x,
+                                        y: mouseState.y,
+                                    }}
+                                    mouseOffset={{
+                                        x: mouseState.offsetX,
+                                        y: mouseState.offsetY,
+                                    }}
+                                    padding="0"
+                                >
+                                    <a
+                                        id="lab-social-btn-linkedin"
+                                        className="topbar-icon-btn glass-lab-social-btn"
+                                        href={content.site.socials.linkedin}
+                                        target="_blank"
+                                        rel="noreferrer noopener"
+                                        aria-label="LinkedIn"
+                                    >
+                                        <LinkedinIcon />
+                                    </a>
+                                </LiquidGlass>
+                            </div>
+                            <div
+                                id="lab-social-wrap-instagram"
+                                className="glass-lab-social-wrap"
                             >
-                                <InstagramIcon />
-                            </a>
-                            <a
-                                className="topbar-icon-btn"
-                                href={content.site.socials.x}
-                                target="_blank"
-                                rel="noreferrer noopener"
-                                aria-label="X"
+                                <LiquidGlass
+                                    className="glass-lab-social-glass glass-lab-social-instagram-liquid"
+                                    style={{
+                                        position: "absolute",
+                                        top: "50%",
+                                        left: "50%",
+                                        width: "100%",
+                                        height: "100%",
+                                    }}
+                                    cornerRadius={999}
+                                    mode={settings.mode}
+                                    blurAmount={Math.max(
+                                        0.02,
+                                        settings.blurAmount * 0.9,
+                                    )}
+                                    saturation={settings.saturation}
+                                    displacementScale={Math.max(
+                                        12,
+                                        Math.round(
+                                            settings.displacementScale * 0.65,
+                                        ),
+                                    )}
+                                    aberrationIntensity={Math.max(
+                                        0.5,
+                                        settings.aberrationIntensity * 0.8,
+                                    )}
+                                    elasticity={settings.elasticity}
+                                    overLight={settings.overLight}
+                                    globalMousePos={{
+                                        x: mouseState.x,
+                                        y: mouseState.y,
+                                    }}
+                                    mouseOffset={{
+                                        x: mouseState.offsetX,
+                                        y: mouseState.offsetY,
+                                    }}
+                                    padding="0"
+                                >
+                                    <a
+                                        id="lab-social-btn-instagram"
+                                        className="topbar-icon-btn glass-lab-social-btn"
+                                        href={content.site.socials.instagram}
+                                        target="_blank"
+                                        rel="noreferrer noopener"
+                                        aria-label="Instagram"
+                                    >
+                                        <InstagramIcon />
+                                    </a>
+                                </LiquidGlass>
+                            </div>
+                            <div
+                                id="lab-social-wrap-x"
+                                className="glass-lab-social-wrap"
                             >
-                                <XIcon />
-                            </a>
+                                <LiquidGlass
+                                    className="glass-lab-social-glass glass-lab-social-x-liquid"
+                                    style={{
+                                        position: "absolute",
+                                        top: "50%",
+                                        left: "50%",
+                                        width: "100%",
+                                        height: "100%",
+                                    }}
+                                    cornerRadius={999}
+                                    mode={settings.mode}
+                                    blurAmount={Math.max(
+                                        0.02,
+                                        settings.blurAmount * 0.9,
+                                    )}
+                                    saturation={settings.saturation}
+                                    displacementScale={Math.max(
+                                        12,
+                                        Math.round(
+                                            settings.displacementScale * 0.65,
+                                        ),
+                                    )}
+                                    aberrationIntensity={Math.max(
+                                        0.5,
+                                        settings.aberrationIntensity * 0.8,
+                                    )}
+                                    elasticity={settings.elasticity}
+                                    overLight={settings.overLight}
+                                    globalMousePos={{
+                                        x: mouseState.x,
+                                        y: mouseState.y,
+                                    }}
+                                    mouseOffset={{
+                                        x: mouseState.offsetX,
+                                        y: mouseState.offsetY,
+                                    }}
+                                    padding="0"
+                                >
+                                    <a
+                                        id="lab-social-btn-x"
+                                        className="topbar-icon-btn glass-lab-social-btn"
+                                        href={content.site.socials.x}
+                                        target="_blank"
+                                        rel="noreferrer noopener"
+                                        aria-label="X"
+                                    >
+                                        <XIcon />
+                                    </a>
+                                </LiquidGlass>
+                            </div>
                         </div>
-                        <div className="topbar-utility">
-                            <button
-                                className="theme-toggle topbar-icon-btn"
-                                type="button"
-                                onClick={toggleTheme}
-                                aria-label="Toggle theme"
-                                aria-pressed={theme === "dark"}
+                        <div id="lab-navbar-utility" className="topbar-utility">
+                            <div
+                                id="lab-social-wrap-theme"
+                                className="glass-lab-social-wrap"
                             >
-                                <span
-                                    className="theme-icon theme-sun"
-                                    aria-hidden="true"
+                                <LiquidGlass
+                                    className="glass-lab-social-glass glass-lab-social-theme-liquid"
+                                    style={{
+                                        position: "absolute",
+                                        top: "50%",
+                                        left: "50%",
+                                        width: "100%",
+                                        height: "100%",
+                                    }}
+                                    cornerRadius={999}
+                                    mode={settings.mode}
+                                    blurAmount={Math.max(
+                                        0.02,
+                                        settings.blurAmount * 0.9,
+                                    )}
+                                    saturation={settings.saturation}
+                                    displacementScale={Math.max(
+                                        12,
+                                        Math.round(
+                                            settings.displacementScale * 0.65,
+                                        ),
+                                    )}
+                                    aberrationIntensity={Math.max(
+                                        0.5,
+                                        settings.aberrationIntensity * 0.8,
+                                    )}
+                                    elasticity={settings.elasticity}
+                                    overLight={settings.overLight}
+                                    globalMousePos={{
+                                        x: mouseState.x,
+                                        y: mouseState.y,
+                                    }}
+                                    mouseOffset={{
+                                        x: mouseState.offsetX,
+                                        y: mouseState.offsetY,
+                                    }}
+                                    padding="0"
                                 >
-                                    ☀
-                                </span>
-                                <span
-                                    className="theme-icon theme-moon"
-                                    aria-hidden="true"
-                                >
-                                    ☾
-                                </span>
-                            </button>
+                                    <button
+                                        id="lab-theme-toggle"
+                                        className="theme-toggle topbar-icon-btn glass-lab-social-btn"
+                                        type="button"
+                                        onClick={toggleTheme}
+                                        aria-label="Toggle theme"
+                                        aria-pressed={theme === "dark"}
+                                    >
+                                        <span
+                                            className="theme-icon theme-sun"
+                                            aria-hidden="true"
+                                        >
+                                            ☀
+                                        </span>
+                                        <span
+                                            className="theme-icon theme-moon"
+                                            aria-hidden="true"
+                                        >
+                                            ☾
+                                        </span>
+                                    </button>
+                                </LiquidGlass>
+                            </div>
                         </div>
                     </div>
                 </section>
