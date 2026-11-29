@@ -31,14 +31,14 @@ export function ThoughtsPage() {
         <div className="finder-tools">
           <label className="sort-wrap" htmlFor="tagSelect">
             <span>Tag</span>
-            <select id="tagSelect" value={tag} onChange={(event) => setTag(event.target.value)}>
+            <select className="glass-surface" id="tagSelect" value={tag} onChange={(event) => setTag(event.target.value)}>
               <option value="">All tags</option>
               {tags.map((kind) => <option key={kind} value={kind}>{kind}</option>)}
             </select>
           </label>
           <label className="sort-wrap" htmlFor="sortSelect">
             <span>{content?.thoughts.sort_label ?? 'Sort'}</span>
-            <select id="sortSelect" value={sort} onChange={(event) => setSort(event.target.value)}>
+            <select className="glass-surface" id="sortSelect" value={sort} onChange={(event) => setSort(event.target.value)}>
               <option value="modified-desc">{content?.thoughts.sort_newest ?? 'Newest first'}</option>
               <option value="modified-asc">{content?.thoughts.sort_oldest ?? 'Oldest first'}</option>
               <option value="tag-asc">Tag (A-Z)</option>

@@ -25,9 +25,10 @@
         const params = new URLSearchParams(window.location.search);
         const fallbackPath = params.get('p');
         if (!fallbackPath) return;
-        const nextPath = decodeURIComponent(fallbackPath);
-        if (!nextPath.startsWith('/')) return;
-        window.history.replaceState(null, '', nextPath);
+        if (!fallbackPath.startsWith('/') || /^\/[\/\\]/.test(fallbackPath)) return;
+        const nextUrl = new URL(fallbackPath, window.location.origin);
+        if (nextUrl.origin !== window.location.origin) return;
+        window.history.replaceState(null, '', nextUrl);
       })();
     </script>
   </head>

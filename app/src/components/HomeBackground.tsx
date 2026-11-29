@@ -13,7 +13,7 @@ declare global {
 }
 
 const THREE_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js';
-const VANTA_SRC = 'https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.clouds.min.js';
+const VANTA_SRC = 'https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.clouds.min.js';
 
 const scriptLoaders = new Map<string, Promise<void>>();
 
@@ -64,7 +64,7 @@ export function HomeBackground() {
       effect = window.VANTA.CLOUDS({
         el: targetRef.current,
         mouseControls: true,
-        touchControls: true,
+        touchControls: false,
         gyroControls: false,
         minHeight: 200,
         minWidth: 200,
@@ -76,7 +76,9 @@ export function HomeBackground() {
       });
     };
 
-    void init();
+    void init().catch(() => {
+      // Keep the wallpaper visible if WebGL or either script is unavailable.
+    });
 
     return () => {
       cancelled = true;
