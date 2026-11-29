@@ -6,6 +6,32 @@ import { HomeBackground } from './HomeBackground';
 
 const THEME_KEY = 'nd-theme';
 const BG_ANIMATION_KEY = 'nd-bg-animation-enabled';
+
+const glassStyle = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  width: '100%',
+  height: '100%',
+} as const;
+
+const glassProps = {
+  style: glassStyle,
+  mode: 'standard',
+  saturation: 128,
+  elasticity: 0,
+  overLight: false,
+  padding: '0',
+} as const;
+
+const controlGlassProps = {
+  ...glassProps,
+  className: 'topbar-social-glass',
+  cornerRadius: 999,
+  blurAmount: 0.072,
+  displacementScale: 30,
+  aberrationIntensity: 1.6,
+} as const;
 type ThemeMode = 'light' | 'dark';
 
 type SocialEntry = {
@@ -128,23 +154,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const renderLiquidSocial = (entry: SocialEntry) => (
     <div className="topbar-social-wrap" key={entry.key}>
       <LiquidGlass
-        className="topbar-social-glass"
-        style={{
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          width: '100%',
-          height: '100%',
-        }}
-        cornerRadius={999}
-        mode="standard"
-        blurAmount={0.072}
-        saturation={128}
-        displacementScale={30}
-        aberrationIntensity={1.6}
-        elasticity={0}
-        overLight={false}
-        padding="0"
+        {...controlGlassProps}
         {...mouseProps}
       >
         <a
@@ -160,26 +170,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
     </div>
   );
 
-  const homeTopbar = (
+  const topbar = (
     <div className="topbar-liquid-shell" aria-label="Current path and quick links">
       <LiquidGlass
+        {...glassProps}
         className="topbar-liquid"
-        style={{
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          width: '100%',
-          height: '100%',
-        }}
         cornerRadius={14}
-        mode="standard"
         blurAmount={0.08}
-        saturation={128}
         displacementScale={46}
         aberrationIntensity={2}
-        elasticity={0}
-        overLight={false}
-        padding="0"
         {...mouseProps}
       >
         <section className="topbar topbar-liquid-content">
@@ -195,23 +194,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <div className="topbar-utility topbar-utility-liquid">
               <div className="topbar-social-wrap">
                 <LiquidGlass
-                  className="topbar-social-glass"
-                  style={{
-                    position: 'absolute',
-                    top: '50%',
-                    left: '50%',
-                    width: '100%',
-                    height: '100%',
-                  }}
-                  cornerRadius={999}
-                  mode="standard"
-                  blurAmount={0.072}
-                  saturation={128}
-                  displacementScale={30}
-                  aberrationIntensity={1.6}
-                  elasticity={0}
-                  overLight={false}
-                  padding="0"
+                  {...controlGlassProps}
                   {...mouseProps}
                 >
                   <button
@@ -232,8 +215,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </LiquidGlass>
     </div>
   );
-
-  const topbar = homeTopbar;
 
   return (
     <>
