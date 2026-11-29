@@ -1350,6 +1350,7 @@ body[data-page="thoughts"] .sort-wrap {
             "topbar"
             "dock"
             "main";
+        grid-template-rows: auto auto 1fr;
         row-gap: 0.95rem;
     }
 
