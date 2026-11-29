@@ -1,127 +1,249 @@
-import { useState, type ReactNode } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import LiquidGlass from 'liquid-glass-react';
+import { Link, useLocation } from 'react-router-dom';
 import { useSiteContent } from '../lib/hooks';
 import { HomeBackground } from './HomeBackground';
 
 const THEME_KEY = 'nd-theme';
 const BG_ANIMATION_KEY = 'nd-bg-animation-enabled';
+
+const glassStyle = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  width: '100%',
+  height: '100%',
+} as const;
+
+const glassProps = {
+  style: glassStyle,
+  mode: 'standard',
+  saturation: 128,
+  elasticity: 0,
+  overLight: false,
+  padding: '0',
+} as const;
+
+const controlGlassProps = {
+  ...glassProps,
+  className: 'topbar-social-glass',
+  cornerRadius: 999,
+  blurAmount: 0.072,
+  displacementScale: 30,
+  aberrationIntensity: 1.6,
+} as const;
 type ThemeMode = 'light' | 'dark';
 
-const destinations = [
-    { to: '/', label: 'Home', icon: 'M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6' },
-    { to: '/experience/', label: 'Experience', icon: 'M3 8h18v12H3zM8 8V4h8v4M3 13h18M10 13v2h4v-2' },
-    { to: '/thoughts/', label: 'Thoughts', icon: 'M6 3h12v18H6zM9 8h6M9 12h6M9 16h4' },
-];
+type SocialEntry = {
+  key: 'github' | 'linkedin' | 'instagram' | 'x';
+  href: string;
+  label: string;
+  iconSrc: string;
+};
 
-const socials = [
-    { key: 'github', label: 'GitHub', file: 'github' },
-    { key: 'linkedin', label: 'LinkedIn', file: 'linkedin' },
-    { key: 'instagram', label: 'Instagram', file: 'instagram' },
-    { key: 'x', label: 'X', file: 'twitter' },
-] as const;
+function initialTheme(): ThemeMode {
+  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+}
 
 function initialBackgroundEnabled() {
-    try {
-        const stored = localStorage.getItem(BG_ANIMATION_KEY);
-        if (stored !== null) return stored === 'true';
-    } catch {
-        // Storage can be unavailable in embedded or private contexts.
-    }
-    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stored = localStorage.getItem(BG_ANIMATION_KEY);
+  if (stored === 'true') return true;
+  if (stored === 'false') return false;
+  return true;
 }
 
-function savePreference(key: string, value: string) {
-    try {
-        localStorage.setItem(key, value);
-    } catch {
-        // The control still works for the current visit.
-    }
-}
+export function Shell({ children }: { children: React.ReactNode }) {
+  const location = useLocation();
+  const content = useSiteContent();
+  const [theme, setTheme] = useState<ThemeMode>(initialTheme);
+  const [backgroundEnabled, setBackgroundEnabled] = useState<boolean>(initialBackgroundEnabled);
+  const [mouseState, setMouseState] = useState({
+    x: 0,
+    y: 0,
+    offsetX: 0,
+    offsetY: 0,
+  });
 
-export function Shell({ children }: { children: ReactNode }) {
-    const { site } = useSiteContent();
-    const [theme, setTheme] = useState<ThemeMode>(() =>
-        document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
-    );
-    const [backgroundEnabled, setBackgroundEnabled] = useState(initialBackgroundEnabled);
+  const rootName = useMemo(() => {
+    const siteName = content.site.name;
+    return siteName.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  }, [content]);
 
-    function toggleTheme() {
-        const next = theme === 'dark' ? 'light' : 'dark';
-        setTheme(next);
-        savePreference(THEME_KEY, next);
-        document.documentElement.setAttribute('data-theme', next);
-        document.documentElement.style.colorScheme = next;
-    }
+  const pathSegments = location.pathname.split('/').filter(Boolean);
+  const currentLeaf = pathSegments.length === 0 ? 'home' : pathSegments.join('/');
+  const showBackground = backgroundEnabled;
 
-    function toggleBackground() {
-        const next = !backgroundEnabled;
-        setBackgroundEnabled(next);
-        savePreference(BG_ANIMATION_KEY, String(next));
-    }
+  const socialEntries: SocialEntry[] = [
+    {
+      key: 'github',
+      href: content.site.socials.github,
+      label: 'GitHub',
+      iconSrc: '/assets/socials/github.svg',
+    },
+    {
+      key: 'linkedin',
+      href: content.site.socials.linkedin,
+      label: 'LinkedIn',
+      iconSrc: '/assets/socials/linkedin.svg',
+    },
+    {
+      key: 'instagram',
+      href: content.site.socials.instagram,
+      label: 'Instagram',
+      iconSrc: '/assets/socials/instagram.svg',
+    },
+    {
+      key: 'x',
+      href: content.site.socials.x,
+      label: 'X',
+      iconSrc: '/assets/socials/twitter.svg',
+    },
+  ];
 
-    return (
-        <>
-            <div className="site-wallpaper" aria-hidden="true" />
-            {backgroundEnabled && <HomeBackground />}
-            <div className="site-shell">
-                <header className="site-header glass-surface">
-                    <Link className="site-brand glass-surface" to="/">{site.name}</Link>
-                    <div className="site-quick-actions">
-                        {socials.map(({ key, label, file }) => (
-                            <a
-                                key={key}
-                                className="site-control glass-surface"
-                                href={site.socials[key]}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={label}
-                                title={label}
-                            >
-                                <img className="topbar-social-icon" src={`/assets/socials/${file}.svg`} alt="" />
-                            </a>
-                        ))}
-                        <button
-                            className="site-control glass-surface"
-                            type="button"
-                            onClick={toggleTheme}
-                            aria-label="Dark mode"
-                            aria-pressed={theme === 'dark'}
-                            title="Dark mode"
-                        >
-                            <span aria-hidden="true">{theme === 'dark' ? '☾' : '☀︎'}</span>
-                        </button>
-                        <button
-                            className="site-control site-effects glass-surface"
-                            type="button"
-                            onClick={toggleBackground}
-                            aria-label="Background animation"
-                            aria-pressed={backgroundEnabled}
-                            title="Background animation"
-                        >
-                            <span aria-hidden="true">FX</span>
-                        </button>
-                    </div>
-                </header>
-                <nav className="site-dock glass-surface" aria-label="Main navigation">
-                    {destinations.map(({ to, label, icon }) => (
-                        <NavLink key={to} className="site-nav-link" to={to} end={to === '/'}>
-                            <span className="site-app-icon glass-surface" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d={icon} />
-                                </svg>
-                            </span>
-                            {label}
-                        </NavLink>
-                    ))}
-                </nav>
-                <main className="page">
-                    {children}
-                    <footer className="site-footer" aria-label="Footer">
-                        <p className="site-footer-credit">{site.footer_credit}.</p>
-                        <a className="site-footer-link" href={site.source_url} target="_blank" rel="noopener noreferrer">Source code</a>
-                    </footer>
-                </main>
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    localStorage.setItem(THEME_KEY, next);
+    document.documentElement.setAttribute('data-theme', next);
+    document.documentElement.style.colorScheme = next;
+  };
+
+  const toggleBackground = () => {
+    const next = !backgroundEnabled;
+    setBackgroundEnabled(next);
+    localStorage.setItem(BG_ANIMATION_KEY, String(next));
+  };
+
+  useEffect(() => {
+    const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
+    const updateFromPointer = (clientX: number, clientY: number) => {
+      const viewportWidth = Math.max(window.innerWidth, 1);
+      const viewportHeight = Math.max(window.innerHeight, 1);
+      const dx = clientX - viewportWidth / 2;
+      const dy = clientY - viewportHeight / 2;
+      setMouseState({
+        x: clientX,
+        y: clientY,
+        offsetX: clamp((dx / viewportWidth) * 100, -50, 50),
+        offsetY: clamp((dy / viewportHeight) * 100, -50, 50),
+      });
+    };
+
+    updateFromPointer(window.innerWidth / 2, window.innerHeight / 2);
+
+    const handleMouseMove = (event: MouseEvent) => {
+      updateFromPointer(event.clientX, event.clientY);
+    };
+    const handleMouseLeave = () => {
+      updateFromPointer(window.innerWidth / 2, window.innerHeight / 2);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseleave', handleMouseLeave);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseleave', handleMouseLeave);
+    };
+  }, []);
+
+  const mouseProps = {
+    globalMousePos: { x: mouseState.x, y: mouseState.y },
+    mouseOffset: { x: mouseState.offsetX, y: mouseState.offsetY },
+  };
+
+  const renderLiquidSocial = (entry: SocialEntry) => (
+    <div className="topbar-social-wrap" key={entry.key}>
+      <LiquidGlass
+        {...controlGlassProps}
+        {...mouseProps}
+      >
+        <a
+          className="topbar-icon-btn topbar-social-btn"
+          href={entry.href}
+          target="_blank"
+          rel="noreferrer noopener"
+          aria-label={entry.label}
+        >
+          <img className="topbar-social-icon" src={entry.iconSrc} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        </a>
+      </LiquidGlass>
+    </div>
+  );
+
+  const topbar = (
+    <div className="topbar-liquid-shell" aria-label="Current path and quick links">
+      <LiquidGlass
+        {...glassProps}
+        className="topbar-liquid"
+        cornerRadius={14}
+        blurAmount={0.08}
+        displacementScale={46}
+        aberrationIntensity={2}
+        {...mouseProps}
+      >
+        <section className="topbar topbar-liquid-content">
+          <p className="fs-path topbar-path topbar-path-accent">
+            <span className="fs-prefix">{rootName}</span>
+            <span className="fs-sep">/</span>
+            <span className="fs-path-current">{currentLeaf}</span>
+          </p>
+          <div className="topbar-actions topbar-actions-liquid">
+            <div className="topbar-socials topbar-socials-liquid">
+              {socialEntries.map((entry) => renderLiquidSocial(entry))}
             </div>
-        </>
-    );
+            <div className="topbar-utility topbar-utility-liquid">
+              <div className="topbar-social-wrap">
+                <LiquidGlass
+                  {...controlGlassProps}
+                  {...mouseProps}
+                >
+                  <button
+                    className="theme-toggle topbar-icon-btn topbar-social-btn"
+                    type="button"
+                    onClick={toggleTheme}
+                    aria-label="Toggle theme"
+                    aria-pressed={theme === 'dark'}
+                  >
+                    <span className="theme-icon theme-sun" aria-hidden="true">☀</span>
+                    <span className="theme-icon theme-moon" aria-hidden="true">☾</span>
+                  </button>
+                </LiquidGlass>
+              </div>
+            </div>
+          </div>
+        </section>
+      </LiquidGlass>
+    </div>
+  );
+
+  return (
+    <>
+      {showBackground ? <HomeBackground /> : null}
+      <button
+        className="bg-animation-toggle"
+        type="button"
+        onClick={toggleBackground}
+        aria-label={backgroundEnabled ? 'Disable background animation' : 'Enable background animation'}
+        aria-pressed={backgroundEnabled}
+      >
+        fx
+      </button>
+      <div className={`site-shell${showBackground ? ' with-home-bg' : ''}`}>
+        {topbar}
+        <aside className="site-sidebar" aria-label="Site navigation">
+          <p className="site-sidebar-label">Folders</p>
+          <Link className="site-nav-link" to="/">home.md</Link>
+          <Link className="site-nav-link" to="/experience/">experience.md</Link>
+          <Link className="site-nav-link" to="/thoughts/">thoughts/</Link>
+        </aside>
+        <main className="page">
+          {children}
+          <footer className="site-footer" aria-label="Footer">
+            <p className="site-footer-credit">{content.site.footer_credit}.</p>
+            <a className="site-footer-link" href={content.site.source_url} target="_blank" rel="noreferrer noopener">Source code</a>
+          </footer>
+        </main>
+      </div>
+    </>
+  );
 }
